@@ -65,7 +65,7 @@ export type Publication = {
 
 export const publications: Publication[] = [
   {
-    id: "conact-2027",
+    id: "conact-2026",
     title:
       "ConAct: Contact as Action for Multi-Fingered Robot Hand Policies from Human Videos",
     authors: [
@@ -76,7 +76,7 @@ export const publications: Publication[] = [
       "Jinwoo Shin",
     ],
     venue: "International Conference on Learning Representations (ICLR)",
-    year: 2027,
+    year: 2026,
     type: "conference",
     arxiv: "https://arxiv.org/abs/2612.09925",
     project: "https://beomjun02.github.io/conact/",
@@ -84,8 +84,8 @@ export const publications: Publication[] = [
     selected: true,
     teaser: {
       kind: "video",
-      src: "/media/publications/conact-2027.mp4",
-      poster: "/media/publications/conact-2027-poster.webp",
+      src: "/media/publications/conact-2026.mp4",
+      poster: "/media/publications/conact-2026-poster.webp",
       alt: "A two-armed robot with two multi-fingered hands, shown at five times speed: the right hand pulls an empty tissue roll off a peg and sets it on the table, then the left hand picks up a new roll and slides it onto the peg.",
     },
   },
@@ -106,7 +106,7 @@ export const publications: Publication[] = [
     },
   },
   {
-    id: "forge3d-2027",
+    id: "forge3d-2026",
     title: "FORGE3D: Faithful Observation-Grounded 3D Mesh Generation via Latent Forcing",
     authors: [
       "Jonghoon Lee",
@@ -117,14 +117,14 @@ export const publications: Publication[] = [
       "Jinwoo Shin",
     ],
     venue: "International Conference on Learning Representations (ICLR)",
-    year: 2027,
+    year: 2026,
     type: "conference",
     arxiv: "https://arxiv.org/abs/2612.18731",
     project: "https://forge3d-iclr2027.github.io/",
     selected: true,
     teaser: {
       kind: "image",
-      src: "/media/publications/forge3d-2027.webp",
+      src: "/media/publications/forge3d-2026.webp",
       alt: "FORGE3D compared with a conventional 3D generator: instead of starting the generative flow from pure noise, it starts from latents of the partial observations, so the generated elephant mesh lands closer to the ground truth.",
     },
   },
