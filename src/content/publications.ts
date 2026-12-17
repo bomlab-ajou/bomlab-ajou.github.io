@@ -293,21 +293,22 @@ export const publications: Publication[] = [
   {
     id: "diverse-admissible-2020",
     title:
-      "Diverse and Admissible Trajectory Forecasting through Multimodal Context Understanding",
+      "Diverse and Admissible Trajectory Prediction through Multimodal Context Understanding",
     authors: [
       "Seong Hyeon Park",
       "Gyubok Lee",
-      "Manoj Bhat",
       "Jimin Seo",
+      "Manoj Bhat",
       "Minseok Kang",
       "Jonathan Francis",
-      "Ashwin R. Jadhav",
+      "Ashwin Jadhav",
       "Paul Pu Liang",
       "Louis-Philippe Morency",
     ],
     venue: "European Conference on Computer Vision (ECCV 2020)",
     year: 2020,
     type: "conference",
+    page: "https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/1322_ECCV_2020_paper.php",
     arxiv: "https://arxiv.org/abs/2003.03212",
   },
   {
