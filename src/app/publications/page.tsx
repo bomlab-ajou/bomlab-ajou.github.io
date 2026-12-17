@@ -17,7 +17,7 @@ export default function PublicationsPage() {
       <PageHeader
         eyebrow="Publications"
         title="Publications"
-        lead={`${publicationCount} papers and counting. Names in bold are lab members; an asterisk marks equal contribution and a dagger equal advising.`}
+        lead={`${publicationCount} papers and counting. Names in bold are lab members; an asterisk (*) marks equal contribution and a section sign (§) equal advising.`}
       />
 
       <Container className="py-14 sm:py-16">

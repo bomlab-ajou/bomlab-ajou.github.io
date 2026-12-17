@@ -73,7 +73,7 @@ export type Publication = {
   teaser?: Teaser;
   /** 0-based indices of authors who contributed equally, marked "*". */
   equalContrib?: number[];
-  /** 0-based indices of authors who advised equally, marked "†". */
+  /** 0-based indices of authors who advised equally, marked "§". */
   equalAdvising?: number[];
 };
 

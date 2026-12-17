@@ -54,10 +54,10 @@ export function PublicationEntry({
       <p className="mt-1.5 text-sm leading-relaxed text-muted">
         {authors.map((author, index) => (
           <span key={`${author}-${index}`}>
-            <span className={cn(isLabAuthor(author) && "font-medium text-ink")}>
+            <span className={cn("whitespace-nowrap", isLabAuthor(author) && "font-medium text-ink")}>
               {author}
               {equalContrib?.includes(index) ? "*" : ""}
-              {equalAdvising?.includes(index) ? "†" : ""}
+              {equalAdvising?.includes(index) ? "§" : ""}
             </span>
             {index < authors.length - 1 ? ", " : ""}
           </span>
@@ -72,7 +72,7 @@ export function PublicationEntry({
 
       {hasEqualContrib || hasEqualAdvising ? (
         <p className="mt-1 text-xs text-muted">
-          {[hasEqualContrib && "* Equal contribution", hasEqualAdvising && "† Equal advising"]
+          {[hasEqualContrib && "* Equal contribution", hasEqualAdvising && "§ Equal advising"]
             .filter(Boolean)
             .join(" · ")}
         </p>
