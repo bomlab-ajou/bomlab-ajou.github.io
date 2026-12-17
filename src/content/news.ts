@@ -26,6 +26,13 @@ export const newsTagLabels: Record<NewsTag, string> = {
 
 const entries: NewsItem[] = [
   {
+    date: "2026-12-17",
+    title: "Two papers accepted to ICLR 2027",
+    body: "ConAct learns multi-fingered robot hand policies from human videos by treating contact as the action, and FORGE3D generates 3D meshes that stay faithful to partial observations. Both papers will appear at ICLR 2027.",
+    tag: "publication",
+    link: { href: "/publications/", label: "See publications" },
+  },
+  {
     date: "2026-09-26",
     title: "Pose6DAug accepted to NeurIPS 2026",
     body: "Our paper on physically plausible multi-view object swapping for robot data augmentation will appear at NeurIPS 2026.",
