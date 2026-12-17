@@ -37,7 +37,7 @@ export default function JoinPage() {
       <Container className="py-14 sm:py-20">
         <AdmissionsNotice />
 
-        <section className="mt-14 sm:mt-16">
+        <section className="mt-14 first:mt-0 sm:mt-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               Open positions

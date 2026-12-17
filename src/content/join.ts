@@ -18,10 +18,7 @@ export const joinIntro = [
  * Time-sensitive notice shown above the position list on /join and in the
  * recruiting band on the home page. Set to `null` to hide it everywhere.
  */
-export const admissionsNotice: { label: string; body: string } | null = {
-  label: "Spring 2027 admissions",
-  body: "Ajou University holds admissions for the spring 2027 semester in October 2026. If you are interested, please email us as soon as possible rather than waiting for the formal announcement.",
-};
+export const admissionsNotice: { label: string; body: string } | null = null;
 
 export type Opening = {
   title: string;

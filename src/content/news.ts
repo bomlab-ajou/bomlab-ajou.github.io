@@ -35,7 +35,7 @@ const entries: NewsItem[] = [
   {
     date: "2026-09-16",
     title: "Now recruiting graduate and undergraduate students",
-    body: "Positions are open for M.S., Ph.D., and integrated students, and for Ajou undergraduates looking for a semester-long research project. Admissions for the spring 2027 semester take place in October, so please get in touch soon.",
+    body: "Positions are open for M.S., Ph.D., and integrated students, and for Ajou undergraduates looking for a semester-long research project.",
     tag: "people",
     link: { href: "/join/", label: "See open positions" },
   },
