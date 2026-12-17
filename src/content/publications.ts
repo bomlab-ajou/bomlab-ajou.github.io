@@ -107,7 +107,7 @@ export const publications: Publication[] = [
   },
   {
     id: "forge3d-2027",
-    title: "Faithful Observation-Grounded 3D Mesh Generation via Latent Forcing",
+    title: "FORGE3D: Faithful Observation-Grounded 3D Mesh Generation via Latent Forcing",
     authors: [
       "Jonghoon Lee",
       "Seong Hyeon Park",
@@ -120,6 +120,7 @@ export const publications: Publication[] = [
     year: 2027,
     type: "conference",
     arxiv: "https://arxiv.org/abs/2612.18731",
+    project: "https://forge3d-iclr2027.github.io/",
     selected: true,
     teaser: {
       kind: "image",
