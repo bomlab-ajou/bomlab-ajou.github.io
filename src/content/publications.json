@@ -4,9 +4,9 @@
     "title": "ConAct: Contact as Action for Multi-Fingered Robot Hand Policies from Human Videos",
     "authors": [
       "Beomjun Kim",
-      "Seong Hyeon Park",
       "Seunghoon Sim",
       "Seungjun Moon",
+      "Seong Hyeon Park",
       "Jinwoo Shin"
     ],
     "venue": "International Conference on Learning Representations (ICLR 2027)",
@@ -15,7 +15,7 @@
     "arxiv": "https://arxiv.org/abs/2612.09925",
     "project": "https://beomjun02.github.io/conact/",
     "equalAdvising": [
-      1,
+      3,
       4
     ],
     "selected": true,
@@ -31,10 +31,10 @@
     "title": "FORGE3D: Faithful Observation-Grounded 3D Mesh Generation via Latent Forcing",
     "authors": [
       "Jonghoon Lee",
-      "Seong Hyeon Park",
       "Byungwoo Jeon",
       "Doosan Baek",
       "Jinil Kim",
+      "Seong Hyeon Park",
       "Jinwoo Shin"
     ],
     "venue": "International Conference on Learning Representations (ICLR 2027)",
@@ -43,7 +43,7 @@
     "arxiv": "https://arxiv.org/abs/2612.18731",
     "project": "https://forge3d-iclr2027.github.io/",
     "equalAdvising": [
-      1,
+      4,
       5
     ],
     "selected": true,
