@@ -7,7 +7,8 @@
  * `site.labAuthors` so their papers show them in bold.
  *
  * Photos go in /public/images/members/ and are referenced as
- * "/images/members/<filename>". Square images around 600x600 look best.
+ * "/images/members/<filename>". Square images around 600x600 look best,
+ * except the PI photo, which is shown at 3:4 like an ID photo (e.g. 720x960).
  * A member without a photo falls back to their initials.
  * ------------------------------------------------------------------------- */
 

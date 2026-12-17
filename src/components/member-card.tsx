@@ -96,7 +96,12 @@ function MemberLinks({ member }: { member: Member }) {
 export function PrincipalInvestigatorCard({ member }: { member: Member }) {
   return (
     <div className="grid gap-8 sm:grid-cols-[minmax(0,13rem)_1fr] sm:gap-10">
-      <Avatar member={member} className="aspect-square w-full" sizes="(max-width: 640px) 100vw, 13rem" />
+      {/* Portrait 3:4, the proportion of a standard ID photo. */}
+      <Avatar
+        member={member}
+        className="aspect-[3/4] w-full max-w-56 sm:max-w-none"
+        sizes="(max-width: 640px) 14rem, 13rem"
+      />
       <div>
         <h3 className="text-xl font-semibold tracking-tight">
           {member.name}
