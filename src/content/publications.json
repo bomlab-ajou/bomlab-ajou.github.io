@@ -43,9 +43,10 @@
     "project": "https://mlnha.github.io/agentic-progress-estimation/",
     "selected": true,
     "teaser": {
-      "kind": "image",
-      "src": "/media/publications/ape-2026.webp",
-      "alt": "APE overview: gripper-centric tracking, object-centric tracking, and ego-centric verification are fused into a structured progress state that says when, where, and why a task stalled, which is then used for failure recovery and offline reinforcement learning."
+      "kind": "video",
+      "src": "/media/publications/ape-2026.mp4",
+      "poster": "/media/publications/ape-2026-poster.webp",
+      "alt": "From the APE project page overview: a robot reaches for a blender jug while APE's logged progress rises, then the wrist check finds an empty gripper and progress drops to 0%, with the failure reported as when, why (empty grasp), and where to resume."
     }
   },
   {
@@ -66,9 +67,10 @@
     "project": "https://forge3d-iclr2027.github.io/",
     "selected": true,
     "teaser": {
-      "kind": "image",
-      "src": "/media/publications/forge3d-2026.webp",
-      "alt": "FORGE3D compared with a conventional 3D generator: instead of starting the generative flow from pure noise, it starts from latents of the partial observations, so the generated elephant mesh lands closer to the ground truth."
+      "kind": "video",
+      "src": "/media/publications/forge3d-2026.mp4",
+      "poster": "/media/publications/forge3d-2026-poster.webp",
+      "alt": "A divider sweeps back and forth across a swan figurine: on the left, the input camera view; on the right, the mesh FORGE3D generated, rendered from the same camera."
     }
   },
   {
