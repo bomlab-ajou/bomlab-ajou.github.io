@@ -27,29 +27,6 @@
     }
   },
   {
-    "id": "ape-2026",
-    "title": "APE: Agentic Progress Estimation for Robotic Tasks",
-    "authors": [
-      "Minha Lee",
-      "Jonghoon Lee",
-      "Byungwoo Jeon",
-      "Seong Hyeon Park",
-      "Jinwoo Shin"
-    ],
-    "venue": "Preprint",
-    "year": 2026,
-    "type": "preprint",
-    "arxiv": "https://arxiv.org/abs/2612.13848",
-    "project": "https://mlnha.github.io/agentic-progress-estimation/",
-    "selected": true,
-    "teaser": {
-      "kind": "video",
-      "src": "/media/publications/ape-2026.mp4",
-      "poster": "/media/publications/ape-2026-poster.webp",
-      "alt": "From the APE project page overview: a robot reaches for a blender jug while APE's logged progress rises, then the wrist check finds an empty gripper and progress drops to 0%, with the failure reported as when, why (empty grasp), and where to resume."
-    }
-  },
-  {
     "id": "forge3d-2026",
     "title": "FORGE3D: Faithful Observation-Grounded 3D Mesh Generation via Latent Forcing",
     "authors": [
@@ -65,12 +42,43 @@
     "type": "conference",
     "arxiv": "https://arxiv.org/abs/2612.18731",
     "project": "https://forge3d-iclr2027.github.io/",
+    "equalContrib": [
+      0,
+      1
+    ],
     "selected": true,
     "teaser": {
       "kind": "video",
       "src": "/media/publications/forge3d-2026.mp4",
       "poster": "/media/publications/forge3d-2026-poster.webp",
       "alt": "A divider sweeps back and forth across a swan figurine: on the left, the input camera view; on the right, the mesh FORGE3D generated, rendered from the same camera."
+    }
+  },
+  {
+    "id": "ape-2026",
+    "title": "APE: Agentic Progress Estimation for Robotic Tasks",
+    "authors": [
+      "Minha Lee",
+      "Jonghoon Lee",
+      "Byungwoo Jeon",
+      "Seong Hyeon Park",
+      "Jinwoo Shin"
+    ],
+    "venue": "Preprint",
+    "year": 2026,
+    "type": "preprint",
+    "arxiv": "https://arxiv.org/abs/2612.13848",
+    "project": "https://mlnha.github.io/agentic-progress-estimation/",
+    "equalAdvising": [
+      3,
+      4
+    ],
+    "selected": true,
+    "teaser": {
+      "kind": "video",
+      "src": "/media/publications/ape-2026.mp4",
+      "poster": "/media/publications/ape-2026-poster.webp",
+      "alt": "From the APE project page overview: a robot reaches for a blender jug while APE's logged progress rises, then the wrist check finds an empty gripper and progress drops to 0%, with the failure reported as when, why (empty grasp), and where to resume."
     }
   },
   {

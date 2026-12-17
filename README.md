@@ -75,6 +75,7 @@ JSON이므로 키에 따옴표를 붙이고 주석은 쓸 수 없습니다. 필�
   award: "Spotlight",              // 선택
   selected: true,                  // 홈 화면 "Selected work"에 노출
   equalContrib: [0, 1],            // 공동 1저자 (0-based 인덱스)
+  equalAdvising: [3, 4],           // 공동 지도, † 표시 (0-based 인덱스)
   teaser: { ... },                 // 선택 — 아래 참고
 }
 ```

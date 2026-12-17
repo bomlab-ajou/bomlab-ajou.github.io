@@ -23,7 +23,8 @@ export function PublicationEntry({
   /** Set when the surrounding list already groups entries under a year heading. */
   omitYear?: boolean;
 }) {
-  const { title, authors, venue, year, details, award, equalContrib } = publication;
+  const { title, authors, venue, year, details, award, equalContrib, equalAdvising } =
+    publication;
 
   // Rendered in this order, skipping whatever the entry does not define.
   const linkFields = [
@@ -40,6 +41,7 @@ export function PublicationEntry({
     .map(([field, label]) => ({ href: publication[field] as string, label }));
 
   const hasEqualContrib = Boolean(equalContrib?.length);
+  const hasEqualAdvising = Boolean(equalAdvising?.length);
 
   // A venue that carries its own edition year, e.g. "(ICLR 2027)" for a paper
   // filed under the year it was accepted, would read wrong with ", 2026" after it.
@@ -55,6 +57,7 @@ export function PublicationEntry({
             <span className={cn(isLabAuthor(author) && "font-medium text-ink")}>
               {author}
               {equalContrib?.includes(index) ? "*" : ""}
+              {equalAdvising?.includes(index) ? "†" : ""}
             </span>
             {index < authors.length - 1 ? ", " : ""}
           </span>
@@ -67,8 +70,12 @@ export function PublicationEntry({
         {omitYear || venueNamesYear ? "" : `, ${year}`}
       </p>
 
-      {hasEqualContrib ? (
-        <p className="mt-1 text-xs text-muted">* Equal contribution</p>
+      {hasEqualContrib || hasEqualAdvising ? (
+        <p className="mt-1 text-xs text-muted">
+          {[hasEqualContrib && "* Equal contribution", hasEqualAdvising && "† Equal advising"]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
       ) : null}
 
       {(links.length > 0 || award) && (

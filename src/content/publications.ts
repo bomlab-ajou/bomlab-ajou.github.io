@@ -11,7 +11,8 @@
  * publication lists from it. Media paths in it are relative to that origin.
  *
  * Author names matching `site.labAuthors` are emphasized automatically.
- * Mark equal contribution with the 0-based author indices in `equalContrib`.
+ * Mark equal contribution with the 0-based author indices in `equalContrib`,
+ * and equal advising the same way in `equalAdvising`.
  * ------------------------------------------------------------------------- */
 
 import data from "./publications.json";
@@ -70,8 +71,10 @@ export type Publication = {
   /** Featured on the home page. */
   selected?: boolean;
   teaser?: Teaser;
-  /** 0-based indices of authors who contributed equally. */
+  /** 0-based indices of authors who contributed equally, marked "*". */
   equalContrib?: number[];
+  /** 0-based indices of authors who advised equally, marked "†". */
+  equalAdvising?: number[];
 };
 
 const types: readonly PublicationType[] = ["journal", "conference", "workshop", "preprint"];
@@ -94,6 +97,12 @@ function validate(entries: unknown[]): Publication[] {
     }
     if (!Number.isInteger(entry.year)) throw new Error(`${where} needs a numeric year`);
     if (!types.includes(entry.type)) throw new Error(`${where} has an unknown type "${entry.type}"`);
+    for (const key of ["equalContrib", "equalAdvising"] as const) {
+      const marks = entry[key];
+      if (marks && !marks.every((i) => Number.isInteger(i) && i >= 0 && i < entry.authors.length)) {
+        throw new Error(`${where} has a ${key} index with no matching author`);
+      }
+    }
     const teaser = entry.teaser;
     if (teaser && !(teaser.kind === "image" || (teaser.kind === "video" && teaser.poster))) {
       throw new Error(`${where} has a teaser that is neither an image nor a video with a poster`);
