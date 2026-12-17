@@ -33,6 +33,13 @@ const entries: NewsItem[] = [
     link: { href: "/publications/", label: "See publications" },
   },
   {
+    date: "2026-12-17",
+    title: "New members joining in spring 2027",
+    body: "Junhyuk Jeon will join the lab as an M.S. student, and Kyungmoon Ko and Ju Ho Lee as research interns, starting in spring 2027.",
+    tag: "people",
+    link: { href: "/members/", label: "See members" },
+  },
+  {
     date: "2026-09-26",
     title: "Pose6DAug accepted to NeurIPS 2026",
     body: "Our paper on physically plausible multi-view object swapping for robot data augmentation will appear at NeurIPS 2026.",

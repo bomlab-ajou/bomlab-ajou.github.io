@@ -60,7 +60,7 @@ export const site = {
    * matching one of these is emphasized in the publication list. Add each
    * student's name here as they join and publish.
    */
-  labAuthors: ["Seong Hyeon Park"],
+  labAuthors: ["Seong Hyeon Park", "Junhyuk Jeon", "Kyungmoon Ko", "Ju Ho Lee"],
 } as const;
 
 export type Site = typeof site;

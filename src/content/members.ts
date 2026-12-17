@@ -1,8 +1,7 @@
 /* ---------------------------------------------------------------------------
  * PEOPLE
  *
- * The lab opened in fall 2026, so the PI is currently the only entry. As
- * students join, add them here — the /members page builds its sections from
+ * As students join, add them here — the /members page builds its sections from
  * this array and skips any group that is still empty, so no layout work is
  * needed. Remember to add each new member's publication name to
  * `site.labAuthors` so their papers show them in bold.
@@ -82,6 +81,30 @@ export const members: Member[] = [
       scholar: "https://scholar.google.com/citations?user=ZRKX9B0AAAAJ",
       cv: "https://drive.google.com/file/d/1wAH7WgDpHRXWq_06AnKwenALYglJlyzK/view?usp=sharing",
     },
+  },
+  {
+    id: "junhyuk-jeon",
+    name: "Junhyuk Jeon",
+    koreanName: "전준혁",
+    role: "ms",
+    title: "Incoming M.S. Student (Spring 2027)",
+    photo: "/images/members/junhyuk-jeon.png",
+  },
+  {
+    id: "kyungmoon-ko",
+    name: "Kyungmoon Ko",
+    koreanName: "고경문",
+    role: "undergrad",
+    title: "Research Intern",
+    photo: "/images/members/kyungmoon-ko.png",
+  },
+  {
+    id: "juho-lee",
+    name: "Ju Ho Lee",
+    koreanName: "이주호",
+    role: "undergrad",
+    title: "Research Intern",
+    photo: "/images/members/juho-lee.png",
   },
 ];
 
