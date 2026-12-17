@@ -65,6 +65,69 @@ export type Publication = {
 
 export const publications: Publication[] = [
   {
+    id: "conact-2026",
+    title:
+      "ConAct: Contact as Action for Multi-Fingered Robot Hand Policies from Human Videos",
+    authors: [
+      "Beomjun Kim",
+      "Seong Hyeon Park",
+      "Seunghoon Sim",
+      "Seungjun Moon",
+      "Jinwoo Shin",
+    ],
+    venue: "Preprint",
+    year: 2026,
+    type: "preprint",
+    arxiv: "https://arxiv.org/abs/2612.09925",
+    project: "https://beomjun02.github.io/conact/",
+    equalContrib: [0, 1],
+    selected: true,
+    teaser: {
+      kind: "video",
+      src: "/media/publications/conact-2026.mp4",
+      poster: "/media/publications/conact-2026-poster.webp",
+      alt: "A two-armed robot with two multi-fingered hands, shown at five times speed: the right hand pulls an empty tissue roll off a peg and sets it on the table, then the left hand picks up a new roll and slides it onto the peg.",
+    },
+  },
+  {
+    id: "ape-2026",
+    title: "Agentic Progress Estimation for Robotic Tasks",
+    authors: ["Minha Lee", "Jonghoon Lee", "Byungwoo Jeon", "Seong Hyeon Park", "Jinwoo Shin"],
+    venue: "Preprint",
+    year: 2026,
+    type: "preprint",
+    arxiv: "https://arxiv.org/abs/2612.13848",
+    project: "https://mlnha.github.io/agentic-progress-estimation/",
+    selected: true,
+    teaser: {
+      kind: "image",
+      src: "/media/publications/ape-2026.webp",
+      alt: "APE overview: gripper-centric tracking, object-centric tracking, and ego-centric verification are fused into a structured progress state that says when, where, and why a task stalled, which is then used for failure recovery and offline reinforcement learning.",
+    },
+  },
+  {
+    id: "forge3d-2026",
+    title: "Faithful Observation-Grounded 3D Mesh Generation via Latent Forcing",
+    authors: [
+      "Jonghoon Lee",
+      "Seong Hyeon Park",
+      "Byungwoo Jeon",
+      "Doosan Baek",
+      "Jinil Kim",
+      "Jinwoo Shin",
+    ],
+    venue: "Preprint",
+    year: 2026,
+    type: "preprint",
+    arxiv: "https://arxiv.org/abs/2612.18731",
+    selected: true,
+    teaser: {
+      kind: "image",
+      src: "/media/publications/forge3d-2026.webp",
+      alt: "FORGE3D compared with a conventional 3D generator: instead of starting the generative flow from pure noise, it starts from latents of the partial observations, so the generated elephant mesh lands closer to the ground truth.",
+    },
+  },
+  {
     id: "dexterous-point-policy-2026",
     title:
       "Dexterous Point Policy: Learning Point-based Dexterous Hand Policies from Human Demonstrations",
@@ -81,7 +144,6 @@ export const publications: Publication[] = [
     type: "preprint",
     arxiv: "https://arxiv.org/abs/2606.10614",
     equalContrib: [0, 1],
-    selected: true,
     teaser: {
       kind: "video",
       src: "/media/publications/dexterous-point-policy-2026.mp4",
@@ -122,7 +184,6 @@ export const publications: Publication[] = [
     year: 2025,
     type: "conference",
     page: "https://papers.nips.cc/paper_files/paper/2025/hash/f298545fedd9f714c4bc1bb0f21306fd-Abstract-Conference.html",
-    selected: true,
     teaser: {
       kind: "image",
       src: "/media/publications/track3r-2025.webp",
@@ -145,7 +206,6 @@ export const publications: Publication[] = [
     type: "conference",
     award: "Spotlight",
     page: "https://papers.nips.cc/paper_files/paper/2024/hash/7bf421a1370d5d3fae9ddbcbaf746143-Abstract-Conference.html",
-    selected: true,
     teaser: {
       kind: "image",
       src: "/media/publications/trackime-2024.webp",
