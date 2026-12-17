@@ -39,7 +39,11 @@ export type Publication = {
   id: string;
   title: string;
   authors: string[];
-  /** Journal or conference name, as it should be cited. */
+  /**
+   * Journal or conference name, as it should be cited. Give conferences their
+   * edition year, e.g. "Neural Information Processing Systems (NeurIPS 2026)";
+   * a venue that names a year is shown without the `year` after it.
+   */
   venue: string;
   year: number;
   type: PublicationType;
@@ -75,7 +79,7 @@ export const publications: Publication[] = [
       "Seungjun Moon",
       "Jinwoo Shin",
     ],
-    venue: "International Conference on Learning Representations (ICLR)",
+    venue: "International Conference on Learning Representations (ICLR 2027)",
     year: 2026,
     type: "conference",
     arxiv: "https://arxiv.org/abs/2612.09925",
@@ -116,7 +120,7 @@ export const publications: Publication[] = [
       "Jinil Kim",
       "Jinwoo Shin",
     ],
-    venue: "International Conference on Learning Representations (ICLR)",
+    venue: "International Conference on Learning Representations (ICLR 2027)",
     year: 2026,
     type: "conference",
     arxiv: "https://arxiv.org/abs/2612.18731",
@@ -163,7 +167,7 @@ export const publications: Publication[] = [
       "Minha Lee",
       "Jinwoo Shin",
     ],
-    venue: "Neural Information Processing Systems (NeurIPS)",
+    venue: "Neural Information Processing Systems (NeurIPS 2026)",
     year: 2026,
     type: "conference",
     arxiv: "https://arxiv.org/abs/2606.20118",
@@ -181,7 +185,7 @@ export const publications: Publication[] = [
     id: "track3r-2025",
     title: "Track3R: Joint Point Map and Trajectory Prior for Spatiotemporal 3D Understanding",
     authors: ["Seong Hyeon Park", "Jinwoo Shin"],
-    venue: "Neural Information Processing Systems (NeurIPS)",
+    venue: "Neural Information Processing Systems (NeurIPS 2025)",
     year: 2025,
     type: "conference",
     page: "https://papers.nips.cc/paper_files/paper/2025/hash/f298545fedd9f714c4bc1bb0f21306fd-Abstract-Conference.html",
@@ -202,7 +206,7 @@ export const publications: Publication[] = [
       "Paul Hongsuck Seo",
       "Jinwoo Shin",
     ],
-    venue: "Neural Information Processing Systems (NeurIPS)",
+    venue: "Neural Information Processing Systems (NeurIPS 2024)",
     year: 2024,
     type: "conference",
     award: "Spotlight",
@@ -226,7 +230,7 @@ export const publications: Publication[] = [
       "Kyu Hwan Oh",
       "Jinwoo Shin",
     ],
-    venue: "Conference on Language Modeling (COLM)",
+    venue: "Conference on Language Modeling (COLM 2024)",
     year: 2024,
     type: "conference",
     arxiv: "https://arxiv.org/abs/2408.11063",
@@ -236,7 +240,7 @@ export const publications: Publication[] = [
     title:
       "MC2: Multi-view Consistent Depth Estimation via Coordinated Image-based Neural Rendering",
     authors: ["Subin Kim", "Seong Hyeon Park", "Sihyun Yu", "Kihyuk Sohn", "Jinwoo Shin"],
-    venue: "CVPR Workshop on Neural Rendering Intelligence",
+    venue: "CVPR 2024 Workshop on Neural Rendering Intelligence",
     year: 2024,
     type: "workshop",
     equalContrib: [0, 1],
@@ -246,7 +250,7 @@ export const publications: Publication[] = [
     id: "ifseg-2023",
     title: "IFSeg: Image-free Semantic Segmentation via Vision-Language Model",
     authors: ["Sukmin Yun", "Seong Hyeon Park", "Paul Hongsuck Seo", "Jinwoo Shin"],
-    venue: "Computer Vision and Pattern Recognition (CVPR)",
+    venue: "Computer Vision and Pattern Recognition (CVPR 2023)",
     year: 2023,
     type: "conference",
     equalContrib: [0, 1],
@@ -262,7 +266,7 @@ export const publications: Publication[] = [
       "Jung-Woo Ha",
       "Jinwoo Shin",
     ],
-    venue: "European Conference on Computer Vision (ECCV)",
+    venue: "European Conference on Computer Vision (ECCV 2022)",
     year: 2022,
     type: "conference",
     page: "https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/4672_ECCV_2022_paper.php",
@@ -281,7 +285,7 @@ export const publications: Publication[] = [
       "Jeong Soo Kim",
       "Jun Won Choi",
     ],
-    venue: "Computer Vision and Pattern Recognition (CVPR)",
+    venue: "Computer Vision and Pattern Recognition (CVPR 2021)",
     year: 2021,
     type: "conference",
     arxiv: "https://arxiv.org/abs/2104.00249",
@@ -301,7 +305,7 @@ export const publications: Publication[] = [
       "Paul Pu Liang",
       "Louis-Philippe Morency",
     ],
-    venue: "European Conference on Computer Vision (ECCV)",
+    venue: "European Conference on Computer Vision (ECCV 2020)",
     year: 2020,
     type: "conference",
     arxiv: "https://arxiv.org/abs/2003.03212",
@@ -317,7 +321,7 @@ export const publications: Publication[] = [
       "Chung Choo Chung",
       "Jun Won Choi",
     ],
-    venue: "IEEE Intelligent Vehicles Symposium (IV)",
+    venue: "IEEE Intelligent Vehicles Symposium (IV 2018)",
     year: 2018,
     type: "conference",
     award: "Oral Presentation",

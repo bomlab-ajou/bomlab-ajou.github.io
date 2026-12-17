@@ -41,6 +41,10 @@ export function PublicationEntry({
 
   const hasEqualContrib = Boolean(equalContrib?.length);
 
+  // A venue that carries its own edition year, e.g. "(ICLR 2027)" for a paper
+  // filed under the year it was accepted, would read wrong with ", 2026" after it.
+  const venueNamesYear = /\b(19|20)\d{2}\b/.test(venue);
+
   return (
     <article>
       <h3 className="text-[15px] leading-snug font-medium text-balance sm:text-base">{title}</h3>
@@ -60,7 +64,7 @@ export function PublicationEntry({
       <p className="mt-1 text-sm text-muted">
         <span className="italic">{venue}</span>
         {details ? `, ${details}` : ""}
-        {omitYear ? "" : `, ${year}`}
+        {omitYear || venueNamesYear ? "" : `, ${year}`}
       </p>
 
       {hasEqualContrib ? (
