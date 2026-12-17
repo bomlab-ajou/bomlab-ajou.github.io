@@ -91,7 +91,7 @@ export const publications: Publication[] = [
   },
   {
     id: "ape-2026",
-    title: "Agentic Progress Estimation for Robotic Tasks",
+    title: "APE: Agentic Progress Estimation for Robotic Tasks",
     authors: ["Minha Lee", "Jonghoon Lee", "Byungwoo Jeon", "Seong Hyeon Park", "Jinwoo Shin"],
     venue: "Preprint",
     year: 2026,
