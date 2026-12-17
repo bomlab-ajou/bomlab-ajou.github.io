@@ -23,7 +23,7 @@ npm run lint
 | --- | --- |
 | `src/content/site.ts` | 연구실 이름, 한 줄 소개, 주소, 이메일, 소셜 링크 |
 | `src/content/research.ts` | 연구 분야 (`/research`, 홈 카드) |
-| `src/content/publications.ts` | 논문 목록 (`/publications`, 홈 Selected work) |
+| `src/content/publications.json` | 논문 목록 (`/publications`, 홈 Selected work, `/publications.json`). 타입과 검사는 같은 폴더의 `publications.ts` |
 | `src/content/members.ts` | 구성원 및 졸업생 (`/members`) |
 | `src/content/news.ts` | 소식 (`/news`, 홈 Recently) |
 | `src/content/join.ts` | 모집 공고, 지원 안내, FAQ (`/join`, 홈 하단 배너) |
@@ -49,8 +49,16 @@ npm run lint
 
 ### 논문 추가
 
-`src/content/publications.ts` 배열에 객체 하나를 추가하면 끝입니다.
+`src/content/publications.json` 배열에 객체 하나를 추가하면 끝입니다.
 연도별 그룹, 타입 필터, 검색은 전부 이 배열에서 자동으로 만들어집니다.
+JSON이므로 키에 따옴표를 붙이고 주석은 쓸 수 없습니다. 필드가 빠지거나
+`type`이 틀리면 빌드가 그 논문의 `id`를 알려 주며 멈춥니다.
+
+같은 목록은 빌드 때 `https://bom.ajou.ac.kr/publications.json`으로도
+나갑니다. 다른 사이트(예: 개인 홈페이지)는 이 주소에서 목록을 받아 쓰면
+되고, 그 안의 `/media/...` 경로는 `https://bom.ajou.ac.kr` 기준입니다.
+
+필드는 아래와 같습니다(설명을 위해 주석을 달았습니다).
 
 ```ts
 {
