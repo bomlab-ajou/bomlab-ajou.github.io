@@ -43,9 +43,12 @@ export const site = {
 
   contact: {
     email: "seonghyp@ajou.ac.kr",
-    /** Building and room number — fill in when known. */
-    /** Optional; prepended to the address block in the footer and on /join. */
-    office: "Paldal Hall 808",
+    /**
+     * The lab room, written the way Ajou's English pages name the building
+     * (산학원 in Korean). Optional; prepended to the address block in the
+     * footer and on /join.
+     */
+    office: "Industry-University Cooperation Building 436",
     /** Optional; omitted from the site entirely when blank. */
     phone: "",
     /** Street address only — the department and university are printed separately. */
