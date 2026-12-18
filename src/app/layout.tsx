@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { DraftBanner } from "@/components/draft-banner";
+import { Logo } from "@/components/logo";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/content/site";
@@ -62,7 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <DraftBanner />
-        <SiteHeader />
+        <SiteHeader logo={<Logo className="h-6" />} />
         <main id="main" className="flex-1">
           {children}
         </main>

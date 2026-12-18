@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { CloseIcon, MenuIcon } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/content/site";
@@ -17,7 +17,7 @@ const navItems = [
   { href: "/join", label: "Join us", highlight: true },
 ] as const;
 
-export function SiteHeader() {
+export function SiteHeader({ logo }: { logo: ReactNode }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -27,8 +27,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-canvas/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 px-6 sm:px-8">
-        <Link href="/" className="flex items-baseline gap-2.5">
-          <span className="text-[15px] font-semibold tracking-tight">{site.name}</span>
+        <Link href="/" className="flex items-center gap-3">
+          {logo}
           <span className="label hidden text-muted sm:inline">{site.university}</span>
         </Link>
 

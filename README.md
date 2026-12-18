@@ -265,8 +265,14 @@ src/
 ├── content/          # ★ 내용은 전부 여기
 └── lib/              # 정렬·그룹핑·메타데이터 헬퍼
 public/media/        # 논문 teaser, 연구 분야 이미지
+public/brand/        # 머리글 로고 (밝은 화면용, 어두운 화면용)
 scripts/             # 파비콘·공유 이미지 생성 (npm run generate:brand)
 ```
+
+로고는 B, O, M을 점이 지나간 궤적으로 그린 것입니다(2026-12 확정). 머리글은
+`public/brand/bom-lab-logo.svg`와 `bom-lab-logo-dark.svg`를 테마에 따라 바꿔 보여 주고,
+탭 아이콘과 공유 미리보기 이미지는 `npm run generate:brand`가 `scripts/brand/`의 타일
+그림과 이 로고로 만듭니다. 원본과 다른 시안은 저장소 밖 `bom-lab-assets/logo/`에 있습니다.
 
 색상과 폰트는 `src/app/globals.css` 상단의 CSS 변수 한 곳에서 관리합니다.
 `--accent` 값만 바꾸면 사이트 전체의 강조색이 바뀝니다. 라이트/다크 두 벌이

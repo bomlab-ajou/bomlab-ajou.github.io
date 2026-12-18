@@ -3,7 +3,7 @@
  *
  *   src/app/favicon.ico            16, 32 and 48px, for tabs and anything that asks for /favicon.ico
  *   src/app/icon.png               128px, for high-density displays
- *   src/app/apple-icon.png         180px, emblem on white because iOS turns transparency black
+ *   src/app/apple-icon.png         180px, full-bleed tile because iOS rounds the corners itself
  *   public/opengraph-image.png     1200x630, shown when a link is shared (KakaoTalk, Slack, X)
  *
  * The icons use Next.js file-based metadata. The preview image lives in public/
@@ -11,7 +11,7 @@
  * file-based `opengraph-image` to pages that don't set their own `openGraph`,
  * and every page here does, to get its own canonical URL and preview title.
  *
- * The outputs are committed, so this only needs to run again when the emblem
+ * The outputs are committed, so this only needs to run again when the logo
  * or the text in src/content/site.ts changes:
  *
  *   npm run generate:brand
@@ -44,13 +44,18 @@ const fonts = [
   { name: "Mono", data: brand("fonts/jetbrains-mono-500.ttf"), weight: 500, style: "normal" },
 ];
 
+const svgData = (buffer) => `data:image/svg+xml;base64,${buffer.toString("base64")}`;
+
 /**
- * Ajou University's emblem, taken from the favicon the university serves at
- * https://www.ajou.ac.kr/_res/ajou/kr/img/favicon.png (128x128, transparent).
- * It is the largest copy on the site, so nothing here is drawn above 128px.
+ * The lab logo: B, O and M drawn as point tracks. The icons use only the B, in
+ * white on an accent tile with the dots enlarged so they still read as a B at
+ * 16px; the link-preview card uses the full logo from public/brand/. Drafts and
+ * sources are kept outside the repo in bom-lab-assets/logo/.
  */
-const EMBLEM_SIZE = 128;
-const emblem = `data:image/png;base64,${brand("ajou-emblem.png").toString("base64")}`;
+const tile = svgData(brand("bom-lab-tile.svg"));
+const appleTile = svgData(brand("bom-lab-tile-apple.svg"));
+const logo = svgData(readFileSync(join(root, "public/brand/bom-lab-logo.svg")));
+const LOGO_RATIO = 420.19 / 89.85; // the logo's viewBox
 
 // Light-theme tokens from src/app/globals.css.
 const color = {
@@ -66,20 +71,11 @@ async function render(element, width, height) {
   return Buffer.from(await response.arrayBuffer());
 }
 
-function emblemImage(size, background = "transparent") {
+function tileImage(src, size) {
   return h(
     "div",
-    {
-      style: {
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background,
-      },
-    },
-    h("img", { src: emblem, width: size, height: size }),
+    { style: { width: "100%", height: "100%", display: "flex" } },
+    h("img", { src, width: size, height: size }),
   );
 }
 
@@ -157,16 +153,7 @@ function openGraphCard() {
     h(
       "div",
       { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
-      h(
-        "div",
-        { style: { display: "flex", alignItems: "center" } },
-        h("img", { src: emblem, width: 52, height: 52 }),
-        h(
-          "div",
-          { style: { marginLeft: 16, fontWeight: 600, fontSize: 32, letterSpacing: -0.6 } },
-          site.name,
-        ),
-      ),
+      h("img", { src: logo, height: 48, width: Math.round(48 * LOGO_RATIO) }),
       label(site.university.toUpperCase(), color.muted),
     ),
     h(
@@ -198,18 +185,11 @@ function openGraphCard() {
 
 const icoFrames = [];
 for (const size of [16, 32, 48]) {
-  icoFrames.push({ size, data: await render(emblemImage(size), size, size) });
+  icoFrames.push({ size, data: await render(tileImage(tile, size), size, size) });
 }
 writeFileSync(join(root, "src/app/favicon.ico"), toIco(icoFrames));
-writeFileSync(
-  join(root, "src/app/icon.png"),
-  await render(emblemImage(EMBLEM_SIZE), EMBLEM_SIZE, EMBLEM_SIZE),
-);
-// Emblem at its native size on a 180px white square; iOS rounds the corners itself.
-writeFileSync(
-  join(root, "src/app/apple-icon.png"),
-  await render(emblemImage(EMBLEM_SIZE, color.canvas), 180, 180),
-);
+writeFileSync(join(root, "src/app/icon.png"), await render(tileImage(tile, 128), 128, 128));
+writeFileSync(join(root, "src/app/apple-icon.png"), await render(tileImage(appleTile, 180), 180, 180));
 writeFileSync(join(root, "public/opengraph-image.png"), await render(openGraphCard(), 1200, 630));
 
 console.log("Wrote src/app/{favicon.ico,icon.png,apple-icon.png} and public/opengraph-image.png");
