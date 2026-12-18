@@ -33,6 +33,7 @@ export function NewsList({ items, compact = false }: { items: NewsItem[]; compac
               {item.link ? (
                 <a
                   href={item.link.href}
+                  {...(/^https?:/.test(item.link.href) ? { target: "_blank", rel: "noreferrer" } : {})}
                   className="group mt-3 inline-flex items-center gap-1.5 text-sm text-accent"
                 >
                   {item.link.label}

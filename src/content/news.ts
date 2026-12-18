@@ -33,7 +33,14 @@ const entries: NewsItem[] = [
     link: { href: "/publications/", label: "See publications" },
   },
   {
-    date: "2026-12-17",
+    date: "2026-12-03",
+    title: "Seminar by Rafal Wojdyla on pretraining Marin, an open-source LLM",
+    body: "Rafal Wojdyla (Member of Technical Staff, Open Athena) visited Ajou and gave a talk titled \"Marin: Pretraining an Open-Source LLM\". Marin opens up its whole development process, from code and training configs to experiment logs and failed attempts, and in November 2026 finished pretraining Mochi, a 535B-parameter mixture-of-experts model, on 18T tokens. Rafal works on the training infrastructure and data behind that run.",
+    tag: "talk",
+    link: { href: "https://github.com/marin-community/marin", label: "Marin on GitHub" },
+  },
+  {
+    date: "2026-12-01",
     title: "New members joining in spring 2027",
     body: "Junhyuk Jeon will join the lab as an M.S. student, and Kyungmoon Ko and Ju Ho Lee as research interns, starting in spring 2027.",
     tag: "people",
