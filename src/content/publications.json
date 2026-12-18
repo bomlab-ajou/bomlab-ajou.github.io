@@ -208,7 +208,12 @@
       0,
       1
     ],
-    "project": "https://subin-kim-cv.github.io/MC2/"
+    "project": "https://subin-kim-cv.github.io/MC2/",
+    "teaser": {
+      "kind": "image",
+      "src": "/media/publications/mc2-2024.webp",
+      "alt": "An indoor scene shown as ground truth and as MC2's prediction: the RGB image and its depth map, plus the per-pixel probability and temperature maps."
+    }
   },
   {
     "id": "ifseg-2023",
@@ -241,7 +246,12 @@
     "venue": "European Conference on Computer Vision (ECCV 2022)",
     "year": 2022,
     "type": "conference",
-    "page": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/4672_ECCV_2022_paper.php"
+    "page": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/4672_ECCV_2022_paper.php",
+    "teaser": {
+      "kind": "image",
+      "src": "/media/publications/k-centered-2022.webp",
+      "alt": "K-centered patch sampling: a video clip is split into a set of patches, each mapped to a vector, and K patches are picked by greedy farthest point sampling before going into a transformer."
+    }
   },
   {
     "id": "lapred-2021",
@@ -259,7 +269,12 @@
     "venue": "Computer Vision and Pattern Recognition (CVPR 2021)",
     "year": 2021,
     "type": "conference",
-    "arxiv": "https://arxiv.org/abs/2104.00249"
+    "arxiv": "https://arxiv.org/abs/2104.00249",
+    "teaser": {
+      "kind": "image",
+      "src": "/media/publications/lapred-2021.webp",
+      "alt": "The LaPred architecture: trajectory and lane features are extracted for each nearby lane, weighted by lane attention, and decoded into several future trajectories."
+    }
   },
   {
     "id": "diverse-admissible-2020",
@@ -279,7 +294,12 @@
     "year": 2020,
     "type": "conference",
     "page": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/1322_ECCV_2020_paper.php",
-    "arxiv": "https://arxiv.org/abs/2003.03212"
+    "arxiv": "https://arxiv.org/abs/2003.03212",
+    "teaser": {
+      "kind": "image",
+      "src": "/media/publications/diverse-admissible-2020.webp",
+      "alt": "From the past paths of three agents, a full predictive distribution over the drivable area yields several different but admissible sets of future trajectories."
+    }
   },
   {
     "id": "seq2seq-2018",
@@ -295,6 +315,11 @@
     "year": 2018,
     "type": "conference",
     "award": "Oral Presentation",
-    "arxiv": "https://arxiv.org/abs/1802.06338"
+    "arxiv": "https://arxiv.org/abs/1802.06338",
+    "teaser": {
+      "kind": "image",
+      "src": "/media/publications/seq2seq-2018.webp",
+      "alt": "The proposed system: LSTM encoders and decoders with beam search turn the relative positions and velocities of surrounding vehicles into future trajectories on an occupancy grid map."
+    }
   }
 ]

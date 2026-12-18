@@ -119,7 +119,8 @@ teaser: {
 | 포스터 | 영상의 대표 프레임 WebP. 재생이 시작되기 전과, 자동재생을 막는 브라우저(아이폰 저전력 모드 등)에서 보임 |
 
 teaser 파일이 있는 논문은 ConAct, APE, Forge3D, Pose6DAug, Dexterous Point Policy, Track3R,
-TrackIME이고, 지금 홈에는 가장 최근 논문인 ConAct, FORGE3D, APE가 나옵니다.
+TrackIME, MC2, K-centered, LaPred, Diverse and Admissible, Seq2seq이고(옛 논문 다섯 편은 논문의
+대표 그림 한 장, 출처는 `~/Documents/bom-lab-assets/old-paper-figures/README.md`), 지금 홈에는 가장 최근 논문인 ConAct, FORGE3D, APE가 나옵니다.
 Dexterous Point Policy 영상은 시각화 도구 화면을 녹화한 영상에서
 한 에피소드(양손으로 파란 통을 빼고 살구색 통을 끼우는 성공 시연)를 2배속으로 재생하면서
 카메라(RGB) 화면과 3D 포인트 화면을 번갈아 보여줍니다. 시간은 끊기지 않고 보는 화면만
