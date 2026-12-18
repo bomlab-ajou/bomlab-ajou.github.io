@@ -1,8 +1,8 @@
 import type { Publication } from "@/content/publications";
-import { isLabAuthor } from "@/lib/publications";
+import { isLabAuthor, publicationLinks } from "@/lib/publications";
 import { cn } from "@/lib/utils";
 
-function ExternalLink({ href, label }: { href: string; label: string }) {
+export function ExternalLink({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={href}
@@ -15,6 +15,47 @@ function ExternalLink({ href, label }: { href: string; label: string }) {
   );
 }
 
+/** Authors with lab members in bold and the equal-contribution and equal-advising marks. */
+export function AuthorList({
+  publication,
+  className,
+}: {
+  publication: Publication;
+  className?: string;
+}) {
+  const { authors, equalContrib, equalAdvising } = publication;
+  return (
+    <p className={cn("text-muted", className)}>
+      {authors.map((author, index) => (
+        <span key={`${author}-${index}`}>
+          <span className={cn("whitespace-nowrap", isLabAuthor(author) && "font-medium text-ink")}>
+            {author}
+            {equalContrib?.includes(index) ? "*" : ""}
+            {equalAdvising?.includes(index) ? "§" : ""}
+          </span>
+          {index < authors.length - 1 ? ", " : ""}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/** Explains whichever marks `AuthorList` drew; renders nothing when there are none. */
+export function MarksLegend({
+  publication,
+  className,
+}: {
+  publication: Publication;
+  className?: string;
+}) {
+  const notes = [
+    publication.equalContrib?.length && "* Equal contribution",
+    publication.equalAdvising?.length && "§ Equal advising",
+  ].filter(Boolean);
+  if (notes.length === 0) return null;
+  return <p className={cn("text-xs text-muted", className)}>{notes.join(" · ")}</p>;
+}
+
 export function PublicationEntry({
   publication,
   omitYear = false,
@@ -23,25 +64,8 @@ export function PublicationEntry({
   /** Set when the surrounding list already groups entries under a year heading. */
   omitYear?: boolean;
 }) {
-  const { title, authors, venue, year, details, award, equalContrib, equalAdvising } =
-    publication;
-
-  // Rendered in this order, skipping whatever the entry does not define.
-  const linkFields = [
-    ["page", "Paper"],
-    ["pdf", "PDF"],
-    ["doi", "DOI"],
-    ["arxiv", "arXiv"],
-    ["project", "Project"],
-    ["code", "Code"],
-  ] as const;
-
-  const links = linkFields
-    .filter(([field]) => publication[field])
-    .map(([field, label]) => ({ href: publication[field] as string, label }));
-
-  const hasEqualContrib = Boolean(equalContrib?.length);
-  const hasEqualAdvising = Boolean(equalAdvising?.length);
+  const { title, venue, year, details, award } = publication;
+  const links = publicationLinks(publication);
 
   // A venue that carries its own edition year, e.g. "(ICLR 2027)" for a paper
   // filed under the year it was accepted, would read wrong with ", 2026" after it.
@@ -51,18 +75,7 @@ export function PublicationEntry({
     <article>
       <h3 className="text-[15px] leading-snug font-medium text-balance sm:text-base">{title}</h3>
 
-      <p className="mt-1.5 text-sm leading-relaxed text-muted">
-        {authors.map((author, index) => (
-          <span key={`${author}-${index}`}>
-            <span className={cn("whitespace-nowrap", isLabAuthor(author) && "font-medium text-ink")}>
-              {author}
-              {equalContrib?.includes(index) ? "*" : ""}
-              {equalAdvising?.includes(index) ? "§" : ""}
-            </span>
-            {index < authors.length - 1 ? ", " : ""}
-          </span>
-        ))}
-      </p>
+      <AuthorList publication={publication} className="mt-1.5 text-sm leading-relaxed" />
 
       <p className="mt-1 text-sm text-muted">
         <span className="italic">{venue}</span>
@@ -70,13 +83,7 @@ export function PublicationEntry({
         {omitYear || venueNamesYear ? "" : `, ${year}`}
       </p>
 
-      {hasEqualContrib || hasEqualAdvising ? (
-        <p className="mt-1 text-xs text-muted">
-          {[hasEqualContrib && "* Equal contribution", hasEqualAdvising && "§ Equal advising"]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-      ) : null}
+      <MarksLegend publication={publication} className="mt-1" />
 
       {(links.length > 0 || award) && (
         <div className="mt-3 flex flex-wrap items-center gap-2">

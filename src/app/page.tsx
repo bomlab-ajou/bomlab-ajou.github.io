@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AdmissionsNotice } from "@/components/admissions-notice";
 import { ButtonAnchor, ButtonLink } from "@/components/button";
 import { Container } from "@/components/container";
-import { ArrowRightIcon, MailIcon } from "@/components/icons";
+import { ArrowRightIcon, ArrowUpRightIcon, MailIcon } from "@/components/icons";
 import { NewsList } from "@/components/news-list";
 import { PublicationEntry } from "@/components/publication-entry";
 import { PublicationTeaser } from "@/components/publication-teaser";
@@ -14,62 +14,97 @@ import { featuredResearch } from "@/content/research";
 import { site } from "@/content/site";
 import { versioned } from "@/lib/asset-version";
 import { pageMetadata } from "@/lib/metadata";
-import { selectedPublications } from "@/lib/publications";
+import { latestPublications } from "@/lib/publications";
 import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata({ description: site.description, path: "/" });
 
 export default function HomePage() {
   const recentNews = news.slice(0, 3);
-  // Everything flagged `selected: true` in content/publications.ts.
 
   return (
     <>
       <section className="border-b border-line bg-linear-to-b from-accent-soft/60 via-canvas to-canvas">
-        <Container className="py-20 sm:py-28 lg:py-32">
-          {site.recruiting.active ? (
-            <Link
-              href="/join"
-              className="label group mb-8 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3.5 py-1.5 text-accent transition-colors hover:border-accent/60"
-            >
-              <span className="size-1.5 rounded-full bg-accent" />
-              {site.recruiting.label}
-              <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          ) : null}
-
+        <Container className="pt-10 pb-8">
           <p className="label text-accent">
             {site.fullName} · {site.university}
           </p>
-          <h1 className="mt-6 max-w-4xl text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 max-w-4xl text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl lg:text-[2.5rem]">
             {site.tagline}
           </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
+          <p className="mt-4 max-w-4xl text-base leading-relaxed text-muted text-pretty">
             {site.description}
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <ButtonLink href="/research">
-              Explore our research
-              <ArrowRightIcon className="size-4" />
-            </ButtonLink>
-            <ButtonLink href="/join" variant="secondary">
-              Join the lab
-            </ButtonLink>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            {site.recruiting.active ? (
+              <Link
+                href="/join"
+                className="label group inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3.5 py-1.5 text-accent transition-colors hover:border-accent/60"
+              >
+                <span className="size-1.5 rounded-full bg-accent" />
+                {site.recruiting.label}
+                <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            ) : null}
+            <p className="text-sm text-muted">
+              A member lab of the{" "}
+              <a
+                href={site.group.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-0.5 font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+              >
+                {site.group.name} ({site.group.short})
+                <ArrowUpRightIcon className="size-3.5" />
+              </a>
+            </p>
           </div>
+        </Container>
+      </section>
+
+      {/* Kept short on purpose: the three newest papers should be on screen
+          when the page opens, so the heading is a single line. */}
+      <section aria-labelledby="latest-papers">
+        <Container className="pt-8 pb-16 sm:pb-20">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+            <h2 id="latest-papers" className="text-xl font-semibold tracking-tight sm:text-2xl">
+              Latest papers
+            </h2>
+            <Link
+              href="/publications"
+              className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
+            >
+              All publications
+              <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+          <ul className="mt-5 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {latestPublications.map((publication) => (
+              <li key={publication.id}>
+                {publication.teaser ? (
+                  <PublicationTeaser
+                    teaser={publication.teaser}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 300px"
+                    className="mb-4"
+                  />
+                ) : null}
+                <PublicationEntry publication={publication} />
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
       <Section
         eyebrow="Research"
         title="What we work on"
-        link={{ href: "/research", label: "All research areas" }}
-        className="border-t-0"
+        link={{ href: "/research", label: "Papers by area" }}
       >
         <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">
           {featuredResearch.map((area) => (
             <Link
               key={area.slug}
-              href="/research"
+              href={`/research#${area.slug}`}
               className="group flex flex-col bg-canvas transition-colors hover:bg-surface"
             >
               {area.image ? (
@@ -105,29 +140,6 @@ export default function HomePage() {
           ))}
         </div>
       </Section>
-
-      {selectedPublications.length > 0 ? (
-        <Section
-          eyebrow="Publications"
-          title="Selected work"
-          link={{ href: "/publications", label: "All publications" }}
-        >
-          <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2">
-            {selectedPublications.map((publication) => (
-              <li key={publication.id}>
-                {publication.teaser ? (
-                  <PublicationTeaser
-                    teaser={publication.teaser}
-                    sizes="(max-width: 640px) 100vw, 464px"
-                    className="mb-5"
-                  />
-                ) : null}
-                <PublicationEntry publication={publication} />
-              </li>
-            ))}
-          </ul>
-        </Section>
-      ) : null}
 
       {recentNews.length > 0 ? (
         <Section eyebrow="News" title="Recently" link={{ href: "/news", label: "All news" }}>

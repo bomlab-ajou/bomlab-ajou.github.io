@@ -28,6 +28,13 @@ export const site = {
 
   url: "https://bom.ajou.ac.kr",
 
+  /** The group of AI labs at Ajou that BOM Lab belongs to; linked from the hero and footer. */
+  group: {
+    name: "Ajou AI Group",
+    short: "AAIG",
+    url: "https://ajouaigroup.github.io/",
+  },
+
   /** Shown in the hero and on the join page while the lab is forming. */
   recruiting: {
     active: true,

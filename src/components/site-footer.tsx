@@ -29,6 +29,17 @@ export function SiteFooter() {
             <p className="mt-1 text-sm text-muted">
               {site.department}, {site.university}
             </p>
+            <p className="mt-1 text-sm text-muted">
+              Member of the{" "}
+              <a
+                href={site.group.url}
+                target="_blank"
+                rel="noreferrer"
+                className="underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+              >
+                {site.group.name}
+              </a>
+            </p>
             <address className="mt-4 text-sm leading-relaxed text-muted not-italic">
               {site.contact.office ? (
                 <span className="block">{site.contact.office}</span>

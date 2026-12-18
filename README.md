@@ -22,8 +22,8 @@ npm run lint
 | 파일 | 내용 |
 | --- | --- |
 | `src/content/site.ts` | 연구실 이름, 한 줄 소개, 주소, 이메일, 소셜 링크 |
-| `src/content/research.ts` | 연구 분야 (`/research`, 홈 카드) |
-| `src/content/publications.json` | 논문 목록 (`/publications`, 홈 Selected work, `/publications.json`). 타입과 검사는 같은 폴더의 `publications.ts` |
+| `src/content/research.ts` | 연구 분야와 분야별 논문 목록 (`/research`, 홈 카드) |
+| `src/content/publications.json` | 논문 목록 (`/publications`, 홈 Latest papers, `/research`, `/publications.json`). 타입과 검사는 같은 폴더의 `publications.ts` |
 | `src/content/members.ts` | 구성원 및 졸업생 (`/members`) |
 | `src/content/news.ts` | 소식 (`/news`, 홈 Recently) |
 | `src/content/join.ts` | 모집 공고, 지원 안내, FAQ (`/join`, 홈 하단 배너) |
@@ -73,7 +73,7 @@ JSON이므로 키에 따옴표를 붙이고 주석은 쓸 수 없습니다. 필�
   page: "...",                     // 선택 — 학회 공식 논문 페이지, "Paper"로 표시
   arxiv: "...", pdf: "...", project: "...", code: "...",  // 선택
   award: "Spotlight",              // 선택
-  selected: true,                  // 홈 화면 "Selected work"에 노출
+  selected: true,                  // 대표 논문 표시 — 이 사이트는 지금 쓰지 않고, 개인 홈페이지용으로 남겨 둠
   equalContrib: [0, 1],            // 공동 1저자 (0-based 인덱스)
   equalAdvising: [3, 4],           // 공동 지도, § 표시 (0-based 인덱스)
   teaser: { ... },                 // 선택 — 아래 참고
@@ -82,8 +82,9 @@ JSON이므로 키에 따옴표를 붙이고 주석은 쓸 수 없습니다. 필�
 
 ### 논문 대표 그림·영상 (`teaser`)
 
-`selected: true`인 논문은 홈에서 카드로 표시되고, `teaser`가 있으면 카드 위에
-16:9 틀로 들어갑니다. 파일은 `public/media/publications/`에 논문 `id`와 같은
+홈 첫 화면에는 가장 최근 논문 세 편(연도순으로 정렬한 뒤 같은 해 안에서는 파일에 적힌
+순서)이 카드로 나오고, `teaser`가 있으면 카드 위에 16:9 틀로 들어갑니다. Research
+페이지에서는 같은 그림(영상이면 포스터)이 작은 썸네일로 쓰입니다. 파일은 `public/media/publications/`에 논문 `id`와 같은
 이름으로 둡니다.
 
 ```ts
@@ -118,7 +119,7 @@ teaser: {
 | 포스터 | 영상의 대표 프레임 WebP. 재생이 시작되기 전과, 자동재생을 막는 브라우저(아이폰 저전력 모드 등)에서 보임 |
 
 teaser 파일이 있는 논문은 ConAct, APE, Forge3D, Pose6DAug, Dexterous Point Policy, Track3R,
-TrackIME이고, 홈에는 이 가운데 `selected: true`인 ConAct, APE, Forge3D, Pose6DAug가 나옵니다.
+TrackIME이고, 지금 홈에는 가장 최근 논문인 ConAct, FORGE3D, APE가 나옵니다.
 Dexterous Point Policy 영상은 시각화 도구 화면을 녹화한 영상에서
 한 에피소드(양손으로 파란 통을 빼고 살구색 통을 끼우는 성공 시연)를 2배속으로 재생하면서
 카메라(RGB) 화면과 3D 포인트 화면을 번갈아 보여줍니다. 시간은 끊기지 않고 보는 화면만
@@ -141,10 +142,19 @@ FORGE3D 결과)으로 경계선이 6초에 한 번 오가게 만든 960×540 영
 흰색으로 채웠습니다. 만드는 방법은 `~/Documents/bom-lab-assets/forge3d-demo/`에 있습니다.
 APE 영상은 개인 홈페이지를 맡은 쪽에서 만들었고, 두 사이트가 같은 파일을 씁니다.
 
-### 연구 분야 이미지 (Research 페이지)
+### 연구 분야와 분야별 논문 (Research 페이지)
 
-`src/content/research.ts`의 각 분야에 `image`를 넣으면 Research 페이지의 제목
-아래에 3:2 틀로 표시됩니다. 파일은 `public/media/research/`에 분야 `slug`와 같은
+Research 페이지는 분야마다 한두 문장 요약과 그 분야의 논문 목록만 보여 줍니다.
+`src/content/research.ts`의 각 분야에 `publications: ["conact-2026", …]`처럼 논문 `id`를
+보여 줄 순서대로 적습니다. 목록에 없는 `id`를 적으면 빌드가 멈춥니다. 썸네일은 논문의
+`teaser`에서 가져오고, teaser가 없는 옛 논문은 학회 이름(예: `ECCV 2020`)이 적힌 회색
+상자로 대신합니다. 새 논문을 넣을 때는 `publications.json`과 함께 이 목록에도 `id`를
+추가하세요.
+
+### 연구 분야 이미지 (홈 카드)
+
+`src/content/research.ts`의 각 분야에 `image`를 넣으면 홈의 "What we work on" 카드
+위에 3:2 틀로 표시됩니다. 파일은 `public/media/research/`에 분야 `slug`와 같은
 이름으로 둡니다.
 
 ```ts
