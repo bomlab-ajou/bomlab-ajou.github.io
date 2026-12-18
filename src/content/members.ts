@@ -80,7 +80,7 @@ export const members: Member[] = [
     links: {
       website: "https://www.shpark.org",
       scholar: "https://scholar.google.com/citations?user=ZRKX9B0AAAAJ",
-      cv: "https://drive.google.com/file/d/1wAH7WgDpHRXWq_06AnKwenALYglJlyzK/view?usp=sharing",
+      cv: "https://www.shpark.org/seong-hyeon-park-cv.pdf",
     },
   },
   {
