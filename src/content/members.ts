@@ -89,7 +89,8 @@ export const members: Member[] = [
     koreanName: "전준혁",
     role: "ms",
     title: "Incoming M.S. Student (Spring 2027)",
-    photo: "/images/members/junhyuk-jeon.png",
+    photo: "/images/members/junhyuk-jeon.jpg",
+    links: { website: "https://r-kain.github.io" },
   },
   {
     id: "kyungmoon-ko",
@@ -97,7 +98,7 @@ export const members: Member[] = [
     koreanName: "고경문",
     role: "undergrad",
     title: "Research Intern",
-    photo: "/images/members/kyungmoon-ko.png",
+    photo: "/images/members/kyungmoon-ko.jpg",
   },
   {
     id: "juho-lee",
@@ -105,7 +106,8 @@ export const members: Member[] = [
     koreanName: "이주호",
     role: "undergrad",
     title: "Research Intern",
-    photo: "/images/members/juho-lee.png",
+    photo: "/images/members/juho-lee.jpg",
+    links: { github: "https://github.com/leejuho741" },
   },
 ];
 
