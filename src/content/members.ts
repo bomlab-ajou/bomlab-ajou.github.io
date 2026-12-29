@@ -109,6 +109,22 @@ export const members: Member[] = [
     photo: "/images/members/juho-lee.jpg",
     links: { github: "https://github.com/leejuho741" },
   },
+  {
+    id: "hoonjong-jung",
+    name: "Hoonjong Jung",
+    koreanName: "정훈종",
+    role: "undergrad",
+    title: "Research Intern",
+    photo: "/images/members/hoonjong-jung.png",
+  },
+  {
+    id: "taebeom-cho",
+    name: "Taebeom Cho",
+    koreanName: "조태범",
+    role: "undergrad",
+    title: "Research Intern",
+    photo: "/images/members/taebeom-cho.png",
+  },
 ];
 
 export type Alumnus = {

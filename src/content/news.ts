@@ -26,6 +26,13 @@ export const newsTagLabels: Record<NewsTag, string> = {
 
 const entries: NewsItem[] = [
   {
+    date: "2026-12-29",
+    title: "Hoonjong Jung and Taebeom Cho join the lab",
+    body: "Hoonjong Jung (Department of Software) and Taebeom Cho (Department of Mechanical Engineering) join as research interns, starting this winter break.",
+    tag: "people",
+    link: { href: "/members/", label: "See members" },
+  },
+  {
     date: "2026-12-17",
     title: "Two papers accepted to ICLR 2027",
     body: "ConAct learns multi-fingered robot hand policies from human videos by treating contact as the action, and FORGE3D generates 3D meshes that stay faithful to partial observations. Both papers will appear at ICLR 2027.",
