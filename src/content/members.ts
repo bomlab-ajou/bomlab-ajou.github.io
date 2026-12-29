@@ -123,7 +123,8 @@ export const members: Member[] = [
     koreanName: "조태범",
     role: "undergrad",
     title: "Research Intern",
-    photo: "/images/members/taebeom-cho.png",
+    photo: "/images/members/taebeom-cho.jpg",
+    links: { github: "https://github.com/taebeom-cho" },
   },
 ];
 
