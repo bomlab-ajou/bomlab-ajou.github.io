@@ -93,12 +93,12 @@ export const members: Member[] = [
     links: { website: "https://r-kain.github.io" },
   },
   {
-    id: "kyungmoon-ko",
-    name: "Kyungmoon Ko",
+    id: "gyeongmun-go",
+    name: "Gyeongmun Go",
     koreanName: "고경문",
     role: "undergrad",
     title: "Research Intern",
-    photo: "/images/members/kyungmoon-ko.jpg",
+    photo: "/images/members/gyeongmun-go.jpg",
   },
   {
     id: "juho-lee",

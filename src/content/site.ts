@@ -73,7 +73,7 @@ export const site = {
   labAuthors: [
     "Seong Hyeon Park",
     "Junhyuk Jeon",
-    "Kyungmoon Ko",
+    "Gyeongmun Go",
     "Ju Ho Lee",
     "Hoonjong Jung",
     "Taebeom Cho",

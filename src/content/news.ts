@@ -49,7 +49,7 @@ const entries: NewsItem[] = [
   {
     date: "2026-12-01",
     title: "New members joining in spring 2027",
-    body: "Junhyuk Jeon will join the lab as an M.S. student, and Kyungmoon Ko and Ju Ho Lee as research interns, starting in spring 2027.",
+    body: "Junhyuk Jeon will join the lab as an M.S. student, and Gyeongmun Go and Ju Ho Lee as research interns, starting in spring 2027.",
     tag: "people",
     link: { href: "/members/", label: "See members" },
   },
