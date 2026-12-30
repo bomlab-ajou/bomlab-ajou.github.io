@@ -115,7 +115,8 @@ export const members: Member[] = [
     koreanName: "정훈종",
     role: "undergrad",
     title: "Research Intern",
-    photo: "/images/members/hoonjong-jung.png",
+    photo: "/images/members/hoonjong-jung.jpg",
+    links: { github: "https://github.com/jhjdev1115" },
   },
   {
     id: "taebeom-cho",
